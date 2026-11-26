@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cubo de Rubik 3D — Manos Articuladas y Técnicas de Resolución</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "@tweenjs/tween.js": "https://cdn.jsdelivr.net/npm/@tweenjs/tween.js@23.1.3/dist/tween.esm.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Banner flotante de fase/estado -->
+  <div id="phase-toast" class="phase-toast hidden">
+    <span id="phase-toast-text">CUBO RESUELTO</span>
+  </div>
+
+  <!-- Panel izquierdo: Técnica, fase y notación -->
+  <aside class="hud-panel hud-left">
+    <div class="hud-header">
+      <div class="rubik-icon" aria-hidden="true">
+        <span style="background:#ffd500"></span>
+        <span style="background:#c41e3a"></span>
+        <span style="background:#0051ba"></span>
+        <span style="background:#009e60"></span>
+      </div>
+      <div class="title-wrap">
+        <h1>RUBIK 3D SOLVER</h1>
+        <span id="cube-status" class="status-pill solved">RESUELTO</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <span class="section-label">TÉCNICA DE RESOLUCIÓN</span>
+      <div class="method-list">
+        <button class="method-card active" data-method="lbl">
+          <div class="method-top">
+            <span class="method-name">Principiantes (LBL)</span>
+            <kbd>1</kbd>
+          </div>
+          <span class="method-desc">Capa a capa: Cruz · Esquinas · Media · Última capa</span>
+        </button>
+
+        <button class="method-card" data-method="cfop">
+          <div class="method-top">
+            <span class="method-name">CFOP (Fridrich)</span>
+            <kbd>2</kbd>
+          </div>
+          <span class="method-desc">Cruz · Pares F2L · OLL (2-Look) · PLL (2-Look)</span>
+        </button>
+
+        <button class="method-card" data-method="corners">
+          <div class="method-top">
+            <span class="method-name">Esquinas Primero</span>
+            <kbd>3</kbd>
+          </div>
+          <span class="method-desc">8 Esquinas completas → 12 Aristas con ciclos</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="section progress-box">
+      <div class="progress-head">
+        <span class="section-label">FASE ACTUAL</span>
+        <span id="move-counter" class="move-counter">0 / 0</span>
+      </div>
+      <div id="current-phase" class="phase-name">Listo — Mezcla o gira una cara</div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <span class="section-label">NOTACIÓN DE MOVIMIENTOS</span>
+      <div id="move-ribbon" class="move-ribbon">
+        <span class="ribbon-placeholder">Sin movimientos en cola</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Panel derecho: Acciones y controles manuales -->
+  <aside class="hud-panel hud-right">
+    <div class="section">
+      <span class="section-label">ACCIONES</span>
+      <div class="btn-grid">
+        <button id="btn-scramble" class="hud-btn warn" title="Tecla M">🎲 Mezclar</button>
+        <button id="btn-solve" class="hud-btn primary" title="Tecla Espacio">▶ Resolver</button>
+        <button id="btn-reset" class="hud-btn" title="Tecla V">↺ Reiniciar</button>
+        <button id="btn-hands" class="hud-btn active" title="Tecla H">✋ Manos: ON</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="slider-head">
+        <span class="section-label">VELOCIDAD</span>
+        <span id="speed-label" class="speed-label">Normal</span>
+      </div>
+      <input id="speed-slider" type="range" min="1" max="5" step="1" value="3" />
+    </div>
+
+    <div class="section">
+      <div class="slider-head">
+        <span class="section-label">GIRO MANUAL (CARAS)</span>
+        <label class="prime-toggle">
+          <input id="chk-prime" type="checkbox" />
+          <span>Inverso (')</span>
+        </label>
+      </div>
+      <div class="face-grid">
+        <button class="face-btn" data-face="U" style="--fc:#ffd500">U</button>
+        <button class="face-btn" data-face="D" style="--fc:#f4f6f8">D</button>
+        <button class="face-btn" data-face="L" style="--fc:#ff5800">L</button>
+        <button class="face-btn" data-face="R" style="--fc:#c41e3a">R</button>
+        <button class="face-btn" data-face="F" style="--fc:#0051ba">F</button>
+        <button class="face-btn" data-face="B" style="--fc:#009e60">B</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Ayuda inferior -->
+  <footer class="hud-panel hud-bottom">
+    <div class="hint-list">
+      <span><kbd>Clic cara</kbd> +90° (<kbd>Shift+Clic</kbd> -90°)</span>
+      <span><kbd>U D L R F B</kbd> Girar caras</span>
+      <span><kbd>M</kbd> Mezclar</span>
+      <span><kbd>Espacio</kbd> Resolver / Pausar</span>
+      <span><kbd>1</kbd>–<kbd>3</kbd> Técnicas</span>
+      <span><kbd>H</kbd> Manos</span>
+      <span><kbd>V</kbd> Reset</span>
+      <span><kbd>Arrastrar</kbd> Orbitar cámara</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

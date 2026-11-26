@@ -905,16 +905,17 @@ function buildRealisticOdysseyShip() {
 
   const cabinGlowMat = new THREE.MeshBasicMaterial({ color: 0xffdf9e });
 
-  // 1. Proa aerodinámica esculpida con LatheGeometry (perfil suave de nave espacial real)
+  // 1. Proa aerodinámica esculpida con LatheGeometry (ordenada de menor a mayor Y para normales exteriores y cerrada atrás)
   const noseProfile = [
-    new THREE.Vector2(0.0, 3.35),
-    new THREE.Vector2(0.14, 3.28),
-    new THREE.Vector2(0.24, 2.95),
-    new THREE.Vector2(0.42, 2.35),
-    new THREE.Vector2(0.56, 1.65),
-    new THREE.Vector2(0.6, 0.85),
-    new THREE.Vector2(0.54, 0.45),
+    new THREE.Vector2(0.0, 0.35),
     new THREE.Vector2(0.42, 0.35),
+    new THREE.Vector2(0.54, 0.45),
+    new THREE.Vector2(0.6, 0.85),
+    new THREE.Vector2(0.56, 1.65),
+    new THREE.Vector2(0.42, 2.35),
+    new THREE.Vector2(0.24, 2.95),
+    new THREE.Vector2(0.14, 3.28),
+    new THREE.Vector2(0.0, 3.35),
   ];
   const noseGeom = new THREE.LatheGeometry(noseProfile, 24);
   noseGeom.rotateX(Math.PI / 2);
@@ -929,9 +930,11 @@ function buildRealisticOdysseyShip() {
   const sensorMast = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.022, 0.65, 8), titaniumMat);
   sensorMast.position.set(0, 0.56, 2.15);
   sensorMast.rotation.x = -0.3;
+  const dishMat = hullMat.clone();
+  dishMat.side = THREE.DoubleSide;
   const dish = new THREE.Mesh(
     new THREE.SphereGeometry(0.18, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.42),
-    hullMat
+    dishMat
   );
   dish.position.set(0, 0.86, 2.02);
   dish.rotation.x = Math.PI * 0.68;
@@ -1028,12 +1031,14 @@ function buildRealisticOdysseyShip() {
     centrifuge.add(spokeGroup);
   }
 
-  // 4. Sección trasera de propulsión + 3 toberas parabólicas LatheGeometry + plumas GLSL
+  // 4. Sección trasera de propulsión cerrada + 3 toberas parabólicas (ordenadas de menor a mayor Y)
   const aftProfile = [
-    new THREE.Vector2(0.45, -1.95),
-    new THREE.Vector2(0.62, -2.18),
-    new THREE.Vector2(0.64, -2.65),
+    new THREE.Vector2(0.0, -2.95),
     new THREE.Vector2(0.54, -2.95),
+    new THREE.Vector2(0.64, -2.65),
+    new THREE.Vector2(0.62, -2.18),
+    new THREE.Vector2(0.45, -1.95),
+    new THREE.Vector2(0.0, -1.95),
   ];
   const aftGeom = new THREE.LatheGeometry(aftProfile, 24);
   aftGeom.rotateX(Math.PI / 2);
@@ -1046,16 +1051,18 @@ function buildRealisticOdysseyShip() {
     bankGroup.add(fin);
   }
 
-  // Perfil de tobera parabólica de motor cohete real
+  // Perfil de tobera parabólica de motor cohete real (DoubleSide para interior y exterior sólidos)
   const nozzleProfile = [
-    new THREE.Vector2(0.11, 0.0),
-    new THREE.Vector2(0.09, -0.08),
-    new THREE.Vector2(0.15, -0.22),
-    new THREE.Vector2(0.22, -0.42),
     new THREE.Vector2(0.25, -0.56),
+    new THREE.Vector2(0.22, -0.42),
+    new THREE.Vector2(0.15, -0.22),
+    new THREE.Vector2(0.09, -0.08),
+    new THREE.Vector2(0.11, 0.0),
   ];
   const nozzleGeom = new THREE.LatheGeometry(nozzleProfile, 20);
   nozzleGeom.rotateX(Math.PI / 2);
+  const nozzleMat = darkCarbonMat.clone();
+  nozzleMat.side = THREE.DoubleSide;
 
   const plumeShaderMat = new THREE.ShaderMaterial({
     uniforms: {
@@ -1077,7 +1084,7 @@ function buildRealisticOdysseyShip() {
     [0.29, -0.17, -2.9],
   ];
   for (const [nx, ny, nz] of nozzleOffsets) {
-    const bell = new THREE.Mesh(nozzleGeom, darkCarbonMat);
+    const bell = new THREE.Mesh(nozzleGeom, nozzleMat);
     bell.position.set(nx, ny, nz);
     bankGroup.add(bell);
 

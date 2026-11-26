@@ -1,6 +1,6 @@
 # HORIZON — Cortometraje Cinematográfico 3D
 
-**Enlace al proyecto en CodeSandbox:** [Abrir HORIZON en CodeSandbox](https://codesandbox.io/p/sandbox/horizon-interstellar-3d-xxxxxx)
+**Enlace al proyecto en CodeSandbox:** https://codesandbox.io/p/sandbox/entrega-s11-6d4n93
 
 ![Secuencia completa de HORIZON](media/horizon_sequence.gif)
 

@@ -6,7 +6,7 @@
 
 ## Inspiración
 
-La obra está inspirada en el **espacio profundo** y en la película ***Interstellar***: desde la estética visual de un agujero negro parecido a *Gargantua* con su disco de acreción, hasta la nave de exploración *ODYSSEY-IX*, la maniobra de asistencia gravitatoria rozando el horizonte de sucesos y el salto hiperespacial final.
+La obra está inspirada en el **espacio profundo** y en la película **Interstellar**: desde la estética visual de un agujero negro parecido a *Gargantua* con su disco de acreción, hasta la nave de exploración *ODYSSEY-IX*, la maniobra de asistencia gravitatoria rozando el horizonte de sucesos y el salto hiperespacial final.
 
 ## Galería de Actos
 

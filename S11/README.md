@@ -1,6 +1,8 @@
 # HORIZON — Cortometraje Cinematográfico 3D
 
-**Enlace al proyecto en CodeSandbox:** https://codesandbox.io/p/sandbox/entrega-s11-6d4n93
+**Autoría:** Álvaro García Suárez  
+**Enlace al proyecto en CodeSandbox:** https://codesandbox.io/p/sandbox/entrega-s11-6d4n93  
+**Vídeo de la entrega (Full HD 1920×1080):** [VideoAlvaroGarciaSuarez.mkv](media/VideoAlvaroGarciaSuarez.mkv)
 
 ![Secuencia completa de HORIZON](media/horizon_sequence.gif)
 
@@ -36,3 +38,17 @@ La obra está inspirada en el **espacio profundo** y en la película **Interstel
 - [Three.js](https://threejs.org/) (`three@0.170.0`, `EffectComposer`, `UnrealBloomPass`, `OutputPass`)
 - [Tween.js](https://github.com/tweenjs/tween.js) (`@tweenjs/tween.js@23.1.3`)
 - [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) para el dron ambiental espacial
+
+## Asistencia con herramientas de IA
+
+Para el desarrollo de este prototipo se contó con asistencia de IA (**Antigravity / Gemini**) en la ideación de la secuencia cinematográfica, la redacción de los *shaders* GLSL del disco de acreción y las plumas iónicas, la generación de texturas procedurales con *bump map* para la nave y los asteroides, y la depuración de las normales de `LatheGeometry`.
+
+## Ejecución local
+
+Al usar módulos ES nativos (`<script type="module">`) sin `npm` ni `vite`, basta servir la carpeta con cualquier servidor HTTP estático:
+
+```bash
+python -m http.server 8080
+```
+
+Y abrir `http://localhost:8080/` en el navegador.
